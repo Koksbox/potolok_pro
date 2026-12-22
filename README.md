@@ -26,7 +26,15 @@ npm run build:pages
 
 Готовые файлы появятся в `client/dist`. Репозиторий уже привязан к `Koksbox/potolok_pro`, поэтому адрес сайта будет таким: https://koksbox.github.io/potolok_pro/
 
-Публикация идёт через GitHub Actions после отправки в ветку `master`. В настройках репозитория Pages должен быть выбран источник GitHub Actions.
+Сейчас GitHub Pages публикует корень ветки `master`, поэтому в репозитории лежит готовая статическая сборка: `index.html`, `404.html`, `.nojekyll`, `assets`, `images` и `fonts`. После отправки в `master` по адресу https://koksbox.github.io/potolok_pro/ открывается сайт, а не этот файл.
+
+Обновить сборку в корне:
+
+```bash
+npm run publish:pages
+```
+
+Если в настройках Pages выбрать источник GitHub Actions, сайт будет собираться workflow `Deploy GitHub Pages` из `client/dist`. Пока выбран корень ветки, Actions-сборка на сайт не попадает.
 
 Чтобы использовать свою базу, создайте `server/.env`:
 

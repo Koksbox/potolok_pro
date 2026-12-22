@@ -8,6 +8,7 @@
     "dev": "concurrently -n server,client -c gold,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
     "build": "npm run build --prefix client",
     "build:pages": "npm run build:pages --prefix client",
+    "publish:pages": "node scripts/publish-pages-root.mjs",
     "start": "npm run start --prefix server"
   },
   "devDependencies": {
