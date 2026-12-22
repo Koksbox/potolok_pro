@@ -1,5 +1,4 @@
 import { contacts, phoneHref } from '../contacts.js';
-import { pageUrl } from '../paths.js';
 
 export default function Contact() {
   return (
@@ -11,8 +10,7 @@ export default function Contact() {
           <p>
             Для консультации и замера позвоните или напишите в объявление на Авито. Если для
             записи понадобятся имя, телефон или адрес объекта, они используются только для
-            связи, замера и договора.{' '}
-            <a href={pageUrl('/privacy')}>Как обрабатываются персональные данные</a>
+            связи, замера и договора.
           </p>
         </div>
         <div className="contacts-grid">

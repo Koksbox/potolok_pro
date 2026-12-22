@@ -18,6 +18,42 @@ function groupItems(items) {
   return groups;
 }
 
+function TypeCard({ item, index }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <article className={`type-slide ${open ? 'is-expanded' : ''}`}>
+      <div className="type-media">
+        <img src={item.image} alt={item.title} />
+      </div>
+      <div className="type-body">
+        <p className="type-index">{String(index + 1).padStart(2, '0')}</p>
+        <h3>{item.title}</h3>
+        <p className="type-short">{item.short}</p>
+        <button
+          className="type-more"
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? 'Свернуть' : 'Подробнее'}
+        </button>
+        <div className="type-details">
+          <p>{item.description}</p>
+          <ul>
+            {item.does.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+          <p className="type-rooms">
+            <strong>Где уместны:</strong> {item.rooms}
+          </p>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 function TypeSlider({ items }) {
   const trackRef = useRef(null);
   const [edges, setEdges] = useState({ start: true, end: false });
@@ -59,25 +95,7 @@ function TypeSlider({ items }) {
     <div className="type-slider">
       <div className="type-track" ref={trackRef}>
         {items.map((item, index) => (
-          <article className="type-slide" key={item.slug}>
-            <div className="type-media">
-              <img src={item.image} alt={item.title} />
-            </div>
-            <div className="type-body">
-              <p className="type-index">{String(index + 1).padStart(2, '0')}</p>
-              <h3>{item.title}</h3>
-              <p className="type-short">{item.short}</p>
-              <p>{item.description}</p>
-              <ul>
-                {item.does.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-              <p className="type-rooms">
-                <strong>Где уместны:</strong> {item.rooms}
-              </p>
-            </div>
-          </article>
+          <TypeCard item={item} index={index} key={item.slug} />
         ))}
       </div>
       <div className="slider-controls">
