@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import CeilingType from './models/CeilingType.js';
-import { ceilingSeed } from './data/ceilings.js';
+import { ceilingSeed } from '../../client/src/data/ceilings.js';
 
 let memoryServer;
 

@@ -1,5 +1,6 @@
 import { company } from '../company.js';
 import { contacts } from '../contacts.js';
+import { pageUrl } from '../paths.js';
 
 export default function Privacy() {
   return (
@@ -130,7 +131,7 @@ export default function Privacy() {
 
         <p className="legal-meta">Редакция от 22 декабря 2026 года.</p>
         <p>
-          <a className="btn btn-ghost" href="/">
+          <a className="btn btn-ghost" href={pageUrl('/')}>
             На главную
           </a>
         </p>

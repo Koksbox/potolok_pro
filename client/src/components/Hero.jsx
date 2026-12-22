@@ -1,4 +1,5 @@
 import { contacts, phoneHref } from '../contacts.js';
+import { assetUrl } from '../paths.js';
 
 export default function Hero() {
   return (
@@ -36,9 +37,9 @@ export default function Hero() {
           </ul>
         </div>
         <div className="hero-visual">
-          <img src="/images/hero.jpg" alt="Светлая гостиная с парящим потолком и скрытой подсветкой" />
+          <img src={assetUrl('/images/hero.jpg')} alt="Светлая гостиная с парящим потолком и скрытой подсветкой" />
           <div className="hero-card">
-            <img src="/images/logo.jpg" alt="Логотип Потолок про" />
+            <img src={assetUrl('/images/logo.jpg')} alt="Логотип Потолок про" />
             <p>Ровная плоскость, скрытый свет и аккуратный монтаж без пыли на весь ремонт.</p>
           </div>
         </div>

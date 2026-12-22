@@ -10,9 +10,10 @@ import Contact from './components/Contact.jsx';
 import BusinessCard from './components/BusinessCard.jsx';
 import Footer from './components/Footer.jsx';
 import Privacy from './components/Privacy.jsx';
+import { currentPage } from './paths.js';
 
 function isPrivacyPage() {
-  return window.location.pathname.replace(/\/$/, '') === '/privacy';
+  return currentPage() === '/privacy';
 }
 
 export default function App() {

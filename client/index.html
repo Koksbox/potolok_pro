@@ -9,6 +9,24 @@
     />
     <link rel="icon" href="/images/logo.jpg" />
     <title>Потолок про — потолки по Республике Башкортостан</title>
+    <script>
+      (function (locationRef) {
+        if (locationRef.search.charAt(1) === '/') {
+          var decoded = locationRef.search
+            .slice(1)
+            .split('&')
+            .map(function (part) {
+              return part.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(
+            null,
+            null,
+            locationRef.pathname.slice(0, -1) + decoded + locationRef.hash
+          );
+        }
+      })(window.location);
+    </script>
   </head>
   <body>
     <div id="root"></div>

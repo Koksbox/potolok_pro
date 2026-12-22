@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "build:pages": "vite build --mode github",
+    "preview": "vite preview",
+    "preview:pages": "vite preview --mode github"
   },
   "dependencies": {
     "react": "^18.3.1",

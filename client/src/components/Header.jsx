@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Logo from './Logo.jsx';
 import { contacts, phoneHref } from '../contacts.js';
+import { pageUrl } from '../paths.js';
 
 const links = [
   { href: '#about', label: 'О компании' },
@@ -12,12 +13,12 @@ const links = [
 
 export default function Header({ inner = false }) {
   const [open, setOpen] = useState(false);
-  const prefix = inner ? '/' : '';
+  const prefix = inner ? pageUrl('/') : '';
 
   return (
     <header className="header">
       <div className="container header-inner">
-        <Logo href={inner ? '/' : '#top'} />
+        <Logo href={inner ? pageUrl('/') : '#top'} />
         <nav className={`nav ${open ? 'is-open' : ''}`}>
           {links.map((link) => (
             <a key={link.href} href={`${prefix}${link.href}`} onClick={() => setOpen(false)}>
@@ -26,7 +27,7 @@ export default function Header({ inner = false }) {
           ))}
           <a
             className="btn btn-small"
-            href={inner && !contacts.phoneTel ? '/#contacts' : phoneHref()}
+            href={inner && !contacts.phoneTel ? `${pageUrl('/')}#contacts` : phoneHref()}
             onClick={() => setOpen(false)}
           >
             {contacts.phoneDisplay}
